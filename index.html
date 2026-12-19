@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research method guide</title>
+<meta name="claude:search" content="An interactive step-by-step guide to doing research with best practice. Pick a method (empirical study design, systematic literature review, taxonomy development, thematic analysis, grounded theory, survey) and walk through each step with actions, outputs, pitfalls and a tickable checklist. Looks like a clean documentation site with a step navigator and progress bars.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* layout: top method tabs, left step rail, right step detail */
+:root{--bg:#f4f7f8;--panel:#fff;--ink:#14212b;--mute:#52636f;--line:#d5dde2;--accent:#0b6e6e;--accent-ink:#fff;--soft:#e2f1f0;--warn:#8a5a00;--warn-bg:#fdf3dc;--ok:#1f7a45;--display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"Source Sans 3","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e161c;--panel:#16212a;--ink:#e6edf1;--mute:#9db0bc;--line:#2a3945;--accent:#4fd1c5;--accent-ink:#06201e;--soft:#14343a;--warn:#f0c46a;--warn-bg:#3a2e12;--ok:#5fd18b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e161c;--panel:#16212a;--ink:#e6edf1;--mute:#9db0bc;--line:#2a3945;--accent:#4fd1c5;--accent-ink:#06201e;--soft:#14343a;--warn:#f0c46a;--warn-bg:#3a2e12;--ok:#5fd18b;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{padding:28px 20px 8px;max-width:1180px;margin:0 auto}
+header.top h1{font-size:clamp(28px,4.5vw,40px)}
+header.top p{max-width:68ch;color:var(--mute);margin:10px 0 0}
+</style>
+<header class="top">
+  <h1>Research method guide</h1>
+  <p>Pick a method and work through it one step at a time. Each step says what to do, what to produce, what usually goes wrong, and gives a checklist you can tick off. Your ticks stay in this browser.</p>
+</header>
+
+<style>
+nav.tabs{max-width:1180px;margin:16px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;gap:8px}
+nav.tabs button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+nav.tabs button[aria-current="page"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+nav.tabs .pct{font-size:12px;font-variant-numeric:tabular-nums;opacity:.8}
+</style>
+<nav class="tabs" id="tabs" aria-label="Methods"></nav>
+
+<style>
+main{max-width:1180px;margin:20px auto 60px;padding:0 20px}
+.start-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:20px}.card p{margin:0;color:var(--mute);font-size:15.5px}
+.card .go{margin-top:auto;align-self:flex-start;border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:6px;padding:6px 12px;font-weight:600}
+.chooser{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:20px}
+.chooser h2{font-size:22px;margin-bottom:12px}
+.chooser .opts{display:flex;flex-wrap:wrap;gap:8px}
+.chooser .opts button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 12px;text-align:left}
+.chooser .opts button[aria-pressed="true"]{border-color:var(--accent);background:var(--soft)}
+.chooser .answer{margin-top:14px;padding:12px 14px;background:var(--soft);border-radius:8px}
+.chooser .answer a{font-weight:600}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--accent)}
+.note{font-size:14px;color:var(--mute);margin-top:18px;max-width:80ch}
+</style>
+<main id="main"></main>
+
+<style>
+.mhead{display:grid;gap:10px;margin-bottom:18px}
+.mhead h2{font-size:clamp(24px,3.5vw,32px)}
+.mhead .use{margin:0;color:var(--mute);max-width:75ch}
+.mhead .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mhead .row .bar{flex:1 1 200px;max-width:340px}
+.mhead .row span{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ghost{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:5px 11px;font-size:14px}
+.work{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.work{grid-template-columns:minmax(0,1fr)}}
+.rail{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;position:sticky;top:8px;max-height:calc(100vh - 24px);overflow:auto}
+@media (max-width:820px){.rail{position:static;max-height:260px}}
+.rail .ph{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:10px 8px 4px}
+.rail button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;background:transparent;padding:8px;border-radius:6px;font-size:15px;line-height:1.3}
+.rail button:hover{background:var(--bg)}
+.rail button[aria-current="step"]{background:var(--soft);font-weight:600}
+.rail .n{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;font-variant-numeric:tabular-nums}
+.rail .done .n{background:var(--ok);border-color:var(--ok);color:var(--accent-ink)}
+.rail [aria-current="step"] .n{border-color:var(--accent)}
+</style>
+
+<style>
+.detail{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;min-width:0}
+.detail .kicker{font-size:13px;color:var(--mute);letter-spacing:.05em;text-transform:uppercase}
+.detail h3{font-size:clamp(22px,3vw,28px);margin:4px 0 10px}
+.detail .why{margin:0 0 16px;max-width:70ch}
+.detail h4{font-family:var(--display);font-size:15px;margin:18px 0 6px;color:var(--accent)}
+.detail ul{margin:0;padding-left:20px;max-width:72ch}.detail li{margin:4px 0}
+.out{background:var(--soft);border-radius:8px;padding:10px 14px;max-width:72ch}
+.watch{background:var(--warn-bg);color:var(--ink);border-left:4px solid var(--warn);border-radius:4px;padding:10px 14px;max-width:72ch}
+.example{border:1px dashed var(--line);border-radius:8px;padding:10px 14px;max-width:72ch;font-size:15.5px}
+.checks{list-style:none;padding:0!important}
+.checks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:4px 0}
+.checks input{margin-top:5px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.pager button{border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:6px;padding:8px 16px;font-weight:600}
+.pager button.primary{background:var(--accent);color:var(--accent-ink)}
+.pager button:disabled{opacity:.4;cursor:default}
+.stds{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 22px}
+.stds h3{font-size:20px;margin-bottom:6px}.stds>p{margin:0 0 12px;color:var(--mute);max-width:75ch;font-size:15.5px}
+.stds .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.std{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--bg)}
+.std h4{font-family:var(--display);font-size:16px;margin:0 0 6px}
+.std .lnk{font-size:14px;font-weight:600}
+.std ul{list-style:none;margin:8px 0 0;padding:0}
+.std label{display:flex;gap:10px;align-items:flex-start;padding:3px 0;font-size:15.5px;cursor:pointer}
+.std input{margin-top:5px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+.std .tag{font-size:12px;color:var(--mute);margin-top:8px}
+.refs{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 22px}
+.refs h3{font-size:18px;margin-bottom:8px}.refs ul{margin:0;padding-left:20px;font-size:15px}.refs li{margin:4px 0}
+</style>
+
+<script>
+/* ---------- content ---------- */
+const S=(phase,title,why,doList,out,watch,check,example)=>({phase,title,why,do:doList,out,watch,check,example});
+
+const METHODS=[
+{id:"study-design",name:"Empirical study design",short:"Design",
+ use:"Use this first for any study that collects evidence: experiment, case study, repository mining, or a mix. It takes you from a question to a defensible, reportable design.",
+ base:"Wohlin et al., Runeson and Host, ACM SIGSOFT Empirical Standards",
+ steps:[
+ S("Frame","Frame the problem and the questions","Every later choice depends on a question that evidence can answer.",
+  ["Write the gap you found in prior work in two or three sentences.","State the goal in the Goal-Question-Metric form: analyze [object] for the purpose of [purpose] with respect to [quality focus] from the viewpoint of [perspective] in the context of [context].","Turn the goal into one to three research questions, and label each as exploratory, descriptive, explanatory or improving."],
+  "A goal statement and a numbered list of research questions, each with a one-line reason.",
+  "Questions that can be answered yes or no, or that already assume your tool or idea is the answer.",
+  ["Each question can be answered with data I can actually collect","Each question is labelled by type","The gap is backed by cited prior work"]),
+ S("Frame","Choose the research strategy","The strategy decides what claims you can make. Pick it from the question, not from habit.",
+  ["Match question to strategy: cause and effect under control points to an experiment; a contemporary phenomenon in its real setting points to a case study; practices across a population points to a survey; archival data points to repository mining; building theory from people points to grounded theory or thematic analysis; existing evidence points to a literature review.","Consider a mixed design where one method covers the weakness of another (triangulation).","Write one paragraph that justifies the choice and names the alternatives you rejected."],
+  "A strategy justification paragraph.",
+  "Choosing the method first and bending the question to fit it.",
+  ["Strategy fits the question type","Alternatives considered and rejected in writing","Triangulation planned if claims need it"]),
+ S("Design","Define theory, propositions and measures","Vague constructs produce unusable data. Operational definitions make the study repeatable.",
+  ["List the key constructs and give each a definition from the literature.","For experiments write hypotheses with a null hypothesis. For case studies write propositions.","Name independent, dependent and confounding variables, then say how each is measured and on what scale.","Fix the unit of analysis (person, team, project, commit)."],
+  "A table: construct, definition, measure, scale, source.",
+  "Measures that are convenient to collect but do not match the construct (construct validity).",
+  ["Every construct has a measure","Hypotheses or propositions are testable","Unit of analysis is stated"]),
+ S("Design","Plan sampling and data collection","Who or what you study limits where your findings apply.",
+  ["Define the population and the sampling frame, with inclusion and exclusion criteria.","Justify sample size: a power analysis for quantitative work, information power or planned saturation for qualitative work.","List each data source, instrument and tool, and who collects what, when."],
+  "A sampling plan and a data collection plan.",
+  "A convenience sample described as if it were representative.",
+  ["Population and frame are defined","Sample size has a stated reason","Instruments are listed and available"]),
+ S("Design","Plan for threats to validity","Naming threats in advance lets you reduce them, not just confess them afterwards.",
+  ["Go through the four standard classes: construct, internal, external and conclusion validity. For qualitative work use credibility, transferability, dependability and confirmability.","For each threat write the mitigation you will apply and the residual risk.","Plan triangulation, member reflection or independent coders where they help."],
+  "A threats table with threat, mitigation and residual risk.",
+  "A generic list copied from another paper that does not match your design.",
+  ["Each threat is tied to a concrete part of my design","Each has a mitigation or an honest residual risk"]),
+ S("Design","Handle ethics, then write and register the protocol","A protocol fixes your analysis before you see results and protects participants.",
+  ["Get ethics board approval where people or personal data are involved. Prepare consent and anonymisation steps and a data management plan.","Write a protocol: questions, design, instruments, analysis plan, stopping rules.","Register it (for example on OSF) or submit it as a registered report where your venue allows."],
+  "An approved ethics application and a dated protocol.",
+  "Changing the analysis after seeing the data without recording the change.",
+  ["Ethics approval obtained or waiver documented","Analysis plan written before data collection","Protocol is dated and stored"]),
+ S("Execute","Pilot and run the study","A pilot finds broken instruments while they are cheap to fix.",
+  ["Pilot with a small group and fix unclear items, tooling and timing.","Run the study as written. Log every deviation with date and reason.","Keep raw data untouched and keep an audit trail of every processing step."],
+  "Raw dataset, processing scripts and a deviation log.",
+  "Overwriting raw data, or quietly dropping participants.",
+  ["Pilot done and instruments revised","Deviations logged","Raw data stored separately from cleaned data"]),
+ S("Execute","Analyse","Analysis should answer the planned questions and show how strong the evidence is.",
+  ["Describe the data first: distributions, missing values, outliers.","Choose tests that match scale and assumptions. Report effect sizes and confidence intervals, not only p-values.","Analyse qualitative data with a named method (see thematic analysis or grounded theory in this guide).","Mark any analysis you added after seeing the data as exploratory."],
+  "Results tables and figures traceable to scripts.",
+  "Running many tests and reporting only the significant ones.",
+  ["Tests match the data type","Effect sizes and intervals reported","Exploratory analyses are labelled"]),
+ S("Report","Report and share","Others must be able to judge, repeat and reuse your work.",
+  ["Structure the paper: context, design, deviations, results, threats, implications.","Check your draft against the ACM SIGSOFT Empirical Standards checklist for your method.","Publish a replication package (data, scripts, instruments) in an archive such as Zenodo, with a licence and a DOI."],
+  "A paper and a replication package.",
+  "Linking a repository that can disappear instead of archiving the package.",
+  ["Standards checklist ticked","Replication package archived with a DOI","Threats and limitations stated plainly"])
+ ],
+ refs:[["Wohlin, Runeson, Host et al. (2012). Experimentation in Software Engineering. Springer."],["Runeson and Host (2009). Guidelines for conducting and reporting case study research in software engineering. Empirical Software Engineering 14."],["Ralph et al. (2020). Empirical Standards for Software Engineering Research. arXiv:2010.03525.","https://arxiv.org/abs/2010.03525"],["ACM SIGSOFT Empirical Standards (all standards).","https://www2.sigsoft.org/EmpiricalStandards/docs/standards"]]},
+
+{id:"literature-review",name:"Systematic literature review",short:"Literature review",
+ use:"Use this to find, assess and combine all relevant studies on a question, in a way another team could repeat. It follows the plan, conduct, report structure of the Kitchenham and Charters guidelines.",
+ base:"Kitchenham and Charters (2007); Kitchenham and Brereton (2013); Wohlin (2014)",
+ steps:[
+ S("Plan","Decide the type of review and check for existing ones","The type sets the effort and the kind of answer you will get.",
+  ["Search for existing secondary studies on your topic first. A recent good review may make yours unnecessary or narrow it.","Choose the type: a systematic literature review answers a focused question; a mapping study shows what exists and where the gaps are; a tertiary study reviews reviews; a rapid review trades rigour for speed.","Write why this type fits your purpose."],
+  "A decision note naming the review type and the existing reviews you found.",
+  "Calling a loose reading list a systematic review.",
+  ["Existing reviews searched","Review type chosen and justified"]),
+ S("Plan","Define the research questions","Narrow questions give searchable, answerable reviews.",
+  ["Structure the question with PICOC: population, intervention, comparison, outcome, context.","For a mapping study write broad classification questions (what topics, what methods, what venues, what years).","Limit the number of questions so that each can be answered from the data you extract."],
+  "Numbered research questions with their PICOC elements.",
+  "Too many broad questions that cannot be answered consistently.",
+  ["PICOC elements written out","Each question maps to data I will extract"]),
+ S("Plan","Write and validate the protocol","A protocol fixes your method before you see results, which limits bias. Experience reports on software engineering reviews stress validating it in advance.",
+  ["Include background, questions, search strategy, inclusion and exclusion criteria, quality criteria, extraction form, synthesis method and timeline.","Have someone outside the team review it, and pilot it on a few papers.","Version the protocol and record every later change with a reason."],
+  "A reviewed, versioned protocol.",
+  "Starting the search before the protocol is settled.",
+  ["Protocol reviewed by an outsider","Pilot on a small sample done","Changes will be logged"]),
+ S("Conduct","Search","Missing relevant studies is the main threat to a review.",
+  ["Derive terms from PICOC and add synonyms. Combine them into search strings.","Test the strings against a small set of papers you already know should be found, and refine until they are.","Search several sources (for example Scopus, IEEE Xplore, ACM Digital Library, Web of Science). Use Google Scholar as a supplement, not the only source.","Add backward and forward snowballing from the included papers.","Record exact strings, dates and result counts for each source."],
+  "A search log that someone else can rerun.",
+  "Search strings tuned until they return a convenient number of results rather than the right ones.",
+  ["Known papers are found by the strings","At least two sources plus snowballing","Strings, dates and counts logged"]),
+ S("Conduct","Select studies","Clear, applied-consistently criteria make selection repeatable.",
+  ["Remove duplicates.","Screen titles and abstracts, then full texts, against the written criteria.","Have two people screen a pilot sample, compute agreement (for example Cohen's kappa), and discuss every disagreement.","Record the reason for each full-text exclusion and keep the counts for a flow diagram."],
+  "A list of included studies and a PRISMA-style flow of counts.",
+  "Treating several papers about one study as separate studies.",
+  ["Criteria applied by two people on a sample","Agreement measured and disagreements resolved","Exclusion reasons recorded"]),
+ S("Conduct","Assess quality","Quality tells you how far to trust each study's results.",
+  ["Build a checklist from design, bias control, reporting and relevance to your questions.","Score studies with at least two assessors and settle differences.","Decide how scores will be used: to describe, to weight, or to run a sensitivity analysis."],
+  "A quality table per study.",
+  "Using a score as an arbitrary cut-off that removes studies without justification.",
+  ["Checklist is written and justified","Two assessors used","Use of scores decided before scoring"]),
+ S("Conduct","Extract data","A piloted form keeps extraction consistent across studies and people.",
+  ["Design the form from your research questions and pilot it on a few papers.","Have one person extract and a second person check, or extract in duplicate.","Record context (setting, participants, size) because it explains differences in results."],
+  "A data extraction sheet with one row per study.",
+  "Extracting what is easy to find instead of what the questions need.",
+  ["Form piloted","Second person checked the extraction","Context fields recorded"]),
+ S("Conduct","Synthesise","Synthesis turns a pile of studies into an answer.",
+  ["For mixed or qualitative evidence use narrative or thematic synthesis with tables that link claims to studies.","Use meta-analysis only when studies are similar enough in design and measures.","For a mapping study use frequency tables and maps of topic against method or year.","Answer each research question explicitly."],
+  "Synthesis tables, figures and an answer for each question.",
+  "Counting studies as votes without regard to their quality or size.",
+  ["Each question has an explicit answer","Synthesis method matches the evidence","Claims link back to named studies"]),
+ S("Report","Report and share","Readers need enough detail to judge and repeat the review.",
+  ["Follow the structure: title, abstract, introduction, method, results, discussion, conclusion.","Describe threats to the review itself: search coverage, selection bias, extraction error and publication bias.","Share the full list of included studies and the extracted data."],
+  "A review report and an open dataset of the extraction.",
+  "Reporting results without the search strings or the exclusion counts.",
+  ["Threats to the review are discussed","Dataset and search log are shared","A reporting checklist (PRISMA or equivalent) is ticked"])
+ ],
+ refs:[["Kitchenham and Charters (2007). Guidelines for performing systematic literature reviews in software engineering. EBSE-2007-01."],["Kitchenham, Budgen and Brereton (2012). Systematic review in software engineering: where we are and where we should be going.","https://doi.org/10.1145/2372233.2372235"],["Kitchenham and Brereton (2013). A systematic review of systematic review process research in software engineering. IST 55.","https://keele-repository.worktribe.com/OutputFile/460665"],["Kitchenham et al. (2009). Systematic literature reviews in software engineering: a systematic literature review. IST 51.","https://www.doi.org/10.1016/J.INFSOF.2008.09.009"],["Wohlin (2014). Guidelines for snowballing in systematic literature studies. EASE."]]},
+
+{id:"taxonomy",name:"Taxonomy development",short:"Taxonomy",
+ use:"Use this to build a classification of a phenomenon (dimensions and characteristics) that is systematic and repeatable. It follows the Nickerson, Varshney and Muntermann method, with the evaluation advice of Kundisch et al.",
+ base:"Nickerson et al. (2013); Kundisch et al. (2021); your arXiv paper as a worked example",
+ steps:[
+ S("Prepare","Define purpose, scope and objects","A taxonomy is only useful for a stated purpose and a clear set of objects.",
+  ["Describe the phenomenon, the kind of objects you will classify (apps, defects, papers, methods) and who will use the taxonomy and why.","Explain why existing taxonomies do not meet this need.","Choose the right term: taxonomy, typology or classification."],
+  "A purpose statement and a definition of the object class.",
+  "A purpose so broad that every characteristic seems relevant.",
+  ["Users and use of the taxonomy are named","Gap in existing taxonomies is explained"]),
+ S("Prepare","Choose the meta-characteristic","All other characteristics must follow from it, which keeps the taxonomy focused.",
+  ["Pick the single most comprehensive characteristic that serves your purpose and users.","State it in one sentence. A candidate characteristic that does not follow from it is out of scope."],
+  "One sentence naming the meta-characteristic.",
+  "Several meta-characteristics at once, which produces a mixed-purpose taxonomy.",
+  ["Meta-characteristic follows from the purpose","I can test any candidate characteristic against it"]),
+ S("Prepare","Set the ending conditions","Deciding when to stop in advance prevents both endless iteration and early stopping.",
+  ["Objective conditions: all chosen objects examined; no characteristic or dimension added, merged or split in the last iteration; at least one object under every characteristic; no dimension or characteristic repeated; every characteristic unique within its dimension.","Subjective conditions: the taxonomy is concise, robust, comprehensive, extendible and explanatory.","Add any conditions your field needs, such as a target level of rater agreement."],
+  "A written list of ending conditions.",
+  "Stopping because time ran out and calling it done.",
+  ["Objective conditions written down","Subjective conditions written down"]),
+ S("Iterate","Choose the approach for this iteration","You can start from data or from concepts, and may switch between iterations.",
+  ["Empirical-to-conceptual: start from a sample of objects and derive characteristics from them. Use it when you have data but little theory.","Conceptual-to-empirical: start from literature, theory or expert reasoning, then test against objects. Use it when prior work exists.","Plan which approach each iteration uses, and keep an iteration log."],
+  "An iteration log with the approach for each round.",
+  "Skipping the log, which makes the process impossible to report later.",
+  ["Approach chosen per iteration","Iteration log started"],
+  "Worked example: the taxonomy of quality issues in AI-generated code in your arXiv paper ran empirical rounds in sequence. It coded 230 confirmed GitHub commits (first taxonomy, 51 types), then 299 shared chatbot conversations (added 25 types), then 20 practitioner interviews (added 11), ending at 87 leaf types under 8 root categories."),
+ S("Iterate","Empirical iteration","Real objects keep the taxonomy grounded.",
+  ["Select a subset of objects. Vary the sample on purpose so rare cases appear.","Identify the common characteristics of the objects and group them into dimensions.","Create or revise the taxonomy. Code each object on it.","Use two coders on the data and record disagreements and how you resolved them."],
+  "A revised taxonomy and coded objects.",
+  "Only sampling objects that are easy to get, which leaves holes in the taxonomy.",
+  ["Sample is varied on purpose","Two coders used","Revisions logged with reasons"]),
+ S("Iterate","Conceptual iteration","Theory and literature add dimensions that the sample has not shown yet.",
+  ["Propose characteristics and dimensions from literature, theory or expert input.","Examine objects against them.","Revise the taxonomy and note which changes came from theory and which from data."],
+  "A revised taxonomy with its sources.",
+  "Importing categories from an old taxonomy without checking that they fit your purpose.",
+  ["Each added dimension has a cited or reasoned source","Objects were examined against the new dimensions"]),
+ S("Iterate","Check the ending conditions and repeat","Each pass should either meet the conditions or change the taxonomy for a stated reason.",
+  ["After every iteration test every ending condition and record the result.","If any fails, go round again, switching approach if progress stalls.","Stop only when objective and subjective conditions are all met."],
+  "A completed iteration log and a stable taxonomy.",
+  "Checking only the objective conditions because they are easier.",
+  ["Every ending condition tested after each round","All conditions met at the final iteration"]),
+ S("Evaluate","Evaluate the taxonomy","Evaluation shows that the taxonomy is valid and useful, not just that its authors agree with it.",
+  ["Ask independent raters to classify new objects and measure inter-rater agreement.","Show use in practice: ask intended users to apply it and gather feedback.","Compare coverage with existing taxonomies and explain differences.","Show that each dimension is mutually exclusive and the set is collectively exhaustive for the objects."],
+  "An evaluation section with agreement figures and a coverage comparison.",
+  "Evaluating only with the people who built the taxonomy.",
+  ["New objects classified by independent raters","Agreement measure reported","Comparison with prior taxonomies done"]),
+ S("Evaluate","Present and publish","A clear presentation makes the taxonomy reusable.",
+  ["Show it as a table of dimensions and characteristics, plus a short definition and example for each.","State its limits and how others can extend it.","Share the coded dataset and the iteration log."],
+  "A published taxonomy table, definitions and a dataset.",
+  "Definitions that overlap, so users cannot decide where an object belongs.",
+  ["Each characteristic has a definition and an example","Limits and extension path stated","Dataset and log shared"])
+ ],
+ refs:[["Nickerson, Varshney and Muntermann (2013). A method for taxonomy development and its application in information systems. EJIS 22(3).","https://doi.org/10.1057/ejis.2012.26"],["Kundisch et al. (2021). An update for taxonomy designers: methodological guidance from information systems research. BISE.","https://link.springer.com/article/10.1007/s12599-021-00723-x"],["Your linked paper on a taxonomy of quality issues in AI-generated code.","https://arxiv.org/abs/2611.32676"]]},
+
+{id:"thematic-analysis",name:"Thematic analysis",short:"Thematic analysis",
+ use:"Use this to find and explain patterns of meaning in qualitative data such as interviews, open survey answers or documents. It follows the six phases of Braun and Clarke, with their reflexive approach as the default.",
+ base:"Braun and Clarke (2006; 2022)",
+ steps:[
+ S("Decide","Decide your approach before you start","Thematic analysis is a family of approaches. Your choices change how you code, who codes, and how you judge quality.",
+  ["Choose reflexive (one or a few researchers build themes through interpretation), codebook (a structure is agreed early) or coding reliability (measured agreement between coders).","Decide inductive or deductive, semantic (what was said) or latent (underlying meaning), and your view of knowledge (for example realist or constructionist).","Write a short reflexivity statement: who you are in relation to the topic and how that may shape your reading."],
+  "A method statement naming the approach and your reflexivity statement.",
+  "Mixing reflexive analysis with inter-coder reliability scores. They rest on different assumptions.",
+  ["Approach named and justified","Inductive or deductive stated","Reflexivity statement drafted"]),
+ S("Phase 1","Familiarise yourself with the data","Deep reading comes before any coding.",
+  ["Transcribe the data yourself if you can, and check transcripts against recordings.","Read the full dataset at least once, noting initial ideas in a research journal.","Do not start naming themes yet."],
+  "Clean transcripts and a journal of first impressions.",
+  "Skipping to coding after reading only a few items.",
+  ["All data transcribed and checked","Whole dataset read","Journal started"]),
+ S("Phase 2","Generate initial codes","Codes are the small, labelled units from which themes are built.",
+  ["Code the entire dataset, line by line or segment by segment. Each code names one idea.","Keep each code attached to the extract it came from.","Code inclusively, keeping some surrounding context, and code contradictions as well as agreements.","Use a tool you can export from (NVivo, ATLAS.ti, MAXQDA, Taguette or a spreadsheet)."],
+  "A coded dataset with a list of codes and linked extracts.",
+  "Coding only the passages that fit your expectations.",
+  ["Every data item coded","Codes are linked to extracts","Contradicting data coded"]),
+ S("Phase 3","Search for themes","A theme is a pattern of shared meaning around a central idea, not a heading for a topic.",
+  ["Group related codes into candidate themes and sub-themes.","Draw thematic maps to see how codes and candidate themes relate.","Keep a miscellaneous group for codes that do not fit yet."],
+  "Candidate themes and a thematic map.",
+  "Themes that are only topic labels, such as 'Tools' or 'Communication', with no claim attached.",
+  ["Each candidate theme states an idea, not just a topic","Map drawn","Unplaced codes kept, not deleted"]),
+ S("Phase 4","Review themes","Themes must fit both the coded extracts and the full dataset.",
+  ["Level one: read the extracts for each theme. Do they form a coherent pattern? If not, split the theme, move codes or drop it.","Level two: check the themes against the whole dataset. Do they tell an accurate story of the data? Recode if needed.","Expect to return to earlier phases. The process is recursive."],
+  "A refined thematic map.",
+  "Stopping at the first map because it looks tidy.",
+  ["Themes checked against extracts","Themes checked against the full dataset","Merged, split or dropped themes noted"]),
+ S("Phase 5","Define and name themes","Clear definitions show what each theme is about and what it leaves out.",
+  ["Write a short definition for each theme: its essence, its scope and how it answers the research question.","Give each theme a name that signals the central idea to a reader.","Check that sub-themes sit under a theme for a reason."],
+  "A theme table with names and definitions.",
+  "Overlapping themes that cannot be told apart.",
+  ["Each theme has a written definition","Names are informative","Overlaps resolved"]),
+ S("Phase 6","Produce the report","The report is part of the analysis. It should argue, not list.",
+  ["Write an analytic narrative: each theme as a claim, supported by well-chosen extracts and your interpretation.","Tie the themes back to the research question and to prior literature.","Choose extracts that are vivid and typical, and say how many participants each theme draws on if that helps the reader."],
+  "A results section organised by theme.",
+  "Extracts strung together with little analysis between them.",
+  ["Each theme is an argument with evidence","Findings answer the research question","Context of extracts is given"]),
+ S("Quality","Show quality and trustworthiness","Readers need to see how you reached your themes.",
+  ["Keep an audit trail: journal, code lists, versions of the thematic map.","For reflexive analysis show transparency and reflexivity rather than reliability scores. Where you use a codebook approach, report how coders agreed and resolved differences.","Run through a quality checklist, such as the 15-point checklist in Braun and Clarke (2006), before submission."],
+  "An audit trail and a completed quality checklist.",
+  "Claiming that themes 'emerged' from the data without showing the researcher's role.",
+  ["Audit trail kept","Quality checklist completed","Method statement matches what I did"])
+ ],
+ refs:[["Braun and Clarke (2006). Using thematic analysis in psychology. Qualitative Research in Psychology 3(2).","https://doi.org/10.1191/1478088706qp063oa"],["Braun and Clarke (2022). Thematic Analysis: A Practical Guide. Sage."],["Braun and Clarke, project page with resources.","https://www.psych.auckland.ac.nz/en/about/thematic-analysis.html"]]},
+
+{id:"grounded-theory",name:"Grounded theory",short:"Grounded theory",
+ use:"Use this to build a theory of a process or behaviour from data, when little theory exists or existing theory does not fit. It follows the core practices that Stol, Ralph and Fitzgerald identify for software engineering research.",
+ base:"Stol, Ralph and Fitzgerald (2016); Glaser; Strauss and Corbin; Charmaz",
+ steps:[
+ S("Prepare","Pick a variant and commit to it","Grounded theory has several variants that differ on coding, the role of literature and the researcher. Mixing arbitrary pieces is called method slurring.",
+  ["Compare the classic (Glaser), Strauss and Corbin, and constructivist (Charmaz) variants.","Choose one, cite its source texts, and follow its practices.","Write down the practices you will use and the ones you will not, with a reason."],
+  "A method statement naming the variant and its practices.",
+  "Calling a study grounded theory when it only used open coding.",
+  ["Variant chosen and cited","Practices to be used are listed"]),
+ S("Prepare","Start with an open area and get access","You enter with an area of interest, not a hypothesis.",
+  ["Write an open research question about a process or concern in practice.","Note your assumptions and sensitising concepts in a journal.","Get ethics approval and access to participants or documents."],
+  "An open question, a bias journal and ethics approval.",
+  "A question that already contains the answer you expect.",
+  ["Question is open","Prior assumptions written down","Ethics approval obtained"]),
+ S("Cycle","Collect the first data and analyse at once","Analysis steers later collection, so it cannot wait until all data is in.",
+  ["Start with a small, well-chosen set of interviews, observations or documents.","Write field notes during collection.","Begin coding as soon as the first item is in."],
+  "The first data items and their first codes.",
+  "Collecting all the data first and analysing after, which removes the cycle.",
+  ["Analysis started after the first item","Field notes written"]),
+ S("Cycle","Open coding","Open coding breaks data into incidents and names what is happening.",
+  ["Code incident by incident, or line by line, with short process-focused labels. Gerunds help.","Keep participants' own words as in vivo codes where they are striking.","At each step ask what is going on and what the participant's main concern is."],
+  "A growing list of open codes.",
+  "Descriptive topic labels with no sense of process.",
+  ["Codes name actions or processes","In vivo codes kept","Question asked of every incident"]),
+ S("Cycle","Constant comparison and memoing","Comparison builds categories. Memos record the thinking that turns codes into theory.",
+  ["Compare incident to incident, then code to code, then category to category.","Write memos from the first day: ideas, definitions, links and questions.","Date and title the memos so you can sort them later."],
+  "A set of dated memos and early categories.",
+  "Memos left unwritten, so the theory has no trail.",
+  ["Comparing at every level","Memos written from the start"]),
+ S("Cycle","Theoretical sampling","Your emerging categories decide whom or what to study next.",
+  ["List what each category still lacks: properties, variation, links.","Choose the next participants, sites or documents to fill the gaps, including cases that may contradict your ideas.","Adjust the interview guide to probe the emerging categories."],
+  "A sampling log that links each choice to a category.",
+  "Continuing to sample the same type of participant because they are easy to reach.",
+  ["Each new sampling decision is tied to a category","Negative cases sought"]),
+ S("Cycle","Relate categories and find the core","This is where the variant matters most.",
+  ["In Strauss and Corbin style, relate categories through conditions, actions and consequences (axial and selective coding).","In classic style, use theoretical codes to show how substantive codes relate.","Identify the core category that links the others and explains the main pattern."],
+  "A core category and a diagram of how categories relate.",
+  "Forcing categories into a framework before the data supports it.",
+  ["Core category named","Relations are backed by data","Procedure matches the chosen variant"]),
+ S("Cycle","Reach theoretical saturation","Saturation means new data stops adding to your categories.",
+  ["Judge saturation per category: do new incidents add new properties or only repeat known ones?","Explain how you decided, with evidence from the last rounds of analysis, not just a sample size."],
+  "A saturation argument per core category.",
+  "Declaring saturation after a fixed number of interviews.",
+  ["Saturation judged per category","Reasoning is documented"]),
+ S("Theory","Integrate the theory and the literature","The theory should be tied to the data and positioned against what is known.",
+  ["Sort memos and write the theory as a set of linked categories with propositions.","Bring in the literature at the stage your variant prescribes, then compare and position your theory.","Check the theory against the criteria of your variant (for example fit, relevance, workability and modifiability, or credibility, originality, resonance and usefulness)."],
+  "A theory description with a diagram and propositions.",
+  "Bringing in an outside framework and presenting it as grounded.",
+  ["Propositions trace to data","Literature used as the variant prescribes","Quality criteria applied"]),
+ S("Theory","Report using the guidelines","Reporting guidelines help reviewers judge a grounded theory study.",
+  ["State the variant, data sources, sampling decisions and how coding proceeded.","Show how the theory arises with extracts and an audit trail.","Discuss the limits: transferability, researcher influence and what the theory does not cover."],
+  "A paper that makes the grounded theory process visible.",
+  "A results section that shows categories but not the evidence behind them.",
+  ["Variant and practices reported","Evidence for each category shown","Limits discussed"])
+ ],
+ refs:[["Stol, Ralph and Fitzgerald (2016). Grounded theory in software engineering research: a critical review and guidelines. ICSE.","https://doi.org/10.1145/2884781.2884833"],["Glaser and Strauss (1967). The Discovery of Grounded Theory."],["Strauss and Corbin (1998). Basics of Qualitative Research. Sage."],["Charmaz (2014). Constructing Grounded Theory. Sage."]]},
+
+{id:"survey",name:"Survey research",short:"Survey",
+ use:"Use this to collect self-reported practices, opinions or experiences from a defined population by questionnaire. It follows the stages of Kitchenham and Pfleeger and the process of Kasunic.",
+ base:"Kitchenham and Pfleeger (2008); Kasunic (2005); Ghazi et al. (2017)",
+ steps:[
+ S("Plan","Set the objectives","A survey is worth doing only when people's own reports are the right evidence.",
+  ["State what you want to know and why. Write each objective as a research question.","Check that a survey suits it. Behaviour that can be measured directly is better studied by observation or repository mining.","Decide whether the survey is descriptive, or tests relations between variables."],
+  "Survey objectives mapped to research questions.",
+  "Asking people for facts that logs or documents could give more reliably.",
+  ["Each objective is a research question","Survey is the right method for it"]),
+ S("Plan","Define the target population and frame","You can only generalise to the group you defined and could reach.",
+  ["Say exactly who belongs to the population: role, experience, context.","Identify the sampling frame, the list or channel from which you can actually reach them.","Fix the unit of analysis, such as an individual or an organisation."],
+  "A population definition and sampling frame description.",
+  "A population defined so loosely that no one can say who is in it.",
+  ["Population described","Frame identified","Unit of analysis stated"]),
+ S("Plan","Design the sampling plan","Your sampling method limits how far results generalise.",
+  ["Probability sampling (simple random, stratified, cluster) allows statistical generalisation. Non-probability sampling (convenience, purposive, snowball) does not.","Software engineering surveys often must use non-probability sampling. If so, say it and limit your claims.","Estimate the sample size you need and the response rate you expect, and plan how many invitations that implies."],
+  "A sampling plan with target sample size and invitation numbers.",
+  "Claiming representativeness from a convenience sample.",
+  ["Sampling method and its limits stated","Target sample size calculated","Expected response rate planned"]),
+ S("Build","Design the questionnaire","Question wording decides whether answers mean what you think.",
+  ["Ask one thing per question. Avoid leading, loaded or double-barrelled wording.","Reuse validated scales where they exist.","Use mostly closed questions and a few open ones. Label scale points clearly.","Put easy questions first and sensitive or demographic ones last. Add a privacy statement and an estimated completion time."],
+  "A complete draft questionnaire with a link from each question to a research question.",
+  "Questions that are interesting but answer none of your research questions.",
+  ["Each question maps to a research question","Wording reviewed for bias","Privacy statement included"]),
+ S("Build","Evaluate and pilot the instrument","A pilot shows how real respondents read your questions.",
+  ["Ask experts to review content, then run a pilot with a few people from the target population.","Ask pilot respondents to think aloud or comment on unclear items. Time the completion.","Revise, and report how the instrument changed. Check reliability of multi-item scales (for example Cronbach's alpha) where relevant."],
+  "A revised instrument and a pilot report.",
+  "Piloting only with colleagues who know the study.",
+  ["Expert review done","Pilot with real target respondents","Revisions recorded"]),
+ S("Field","Distribute and follow up","Response rate and quality depend on how you invite and remind people.",
+  ["Choose a channel that reaches your frame and send personalised invitations.","Send reminders on a plan and track responses.","Compare early and late responders to look for non-response bias.","Screen responses for low-effort or duplicate entries."],
+  "A response log and a data quality check.",
+  "Posting an open link everywhere and then not knowing who responded.",
+  ["Reminder plan executed","Response rate recorded","Quality screening done"]),
+ S("Analyse","Analyse the data","Match the analysis to the type of data and to your sampling.",
+  ["Clean the data and record how you handled missing answers.","Use descriptive statistics first. For ordinal scales prefer medians, distributions and non-parametric tests.","Report confidence intervals and effect sizes where you test relations.","Code open answers with a qualitative method such as thematic analysis."],
+  "Tables and figures with the number of responses behind each.",
+  "Treating self-selected samples as if they supported population estimates.",
+  ["Missing data handled and reported","Tests match scale type","Open answers coded with a stated method"]),
+ S("Report","Report and share","Readers need the sample, the instrument and the limits.",
+  ["Report sampling method, invitations sent, response rate and respondent profile.","Publish the questionnaire as an appendix and the anonymised data in an archive.","Discuss threats: self-selection, non-response, social desirability and common-method bias."],
+  "A survey report with an instrument appendix and open data.",
+  "Leaving out the questionnaire, so no one can judge the questions.",
+  ["Response rate and profile reported","Instrument published","Threats discussed"])
+ ],
+ refs:[["Kitchenham and Pfleeger (2008). Personal opinion surveys. In Guide to Advanced Empirical Software Engineering. Springer.","https://doi.org/10.1007/978-1-84800-044-5_3"],["Kasunic (2005). Designing an Effective Survey. CMU/SEI-2005-HB-004.","https://www.sei.cmu.edu/documents/1611/2005_002_001_14435.pdf"],["Ghazi, Petersen and Wnuk (2017). Survey research in software engineering: problems and strategies.","https://arxiv.org/abs/1704.01090"]]}
+];
+
+const CHOOSER=[
+ {q:"I need to plan any study from scratch",to:"study-design",why:"Start with the general design guide, then add a method-specific one."},
+ {q:"I want to know what is already published on a topic",to:"literature-review",why:"A systematic review or mapping study answers this with a repeatable search."},
+ {q:"I want to classify things in a domain",to:"taxonomy",why:"Taxonomy development gives you dimensions and characteristics with stopping rules."},
+ {q:"I have interviews or open text and want patterns",to:"thematic-analysis",why:"Thematic analysis finds and explains patterns of meaning across qualitative data."},
+ {q:"I want to build a theory of how something works",to:"grounded-theory",why:"Grounded theory builds theory from data through repeated collection and comparison."},
+ {q:"I want views or practices from many people",to:"survey",why:"A questionnaire survey collects structured answers from a defined population."}
+];
+
+/* ---------- ACM SIGSOFT Empirical Standards ---------- */
+const STD_BASE="https://www2.sigsoft.org/EmpiricalStandards/docs/standards";
+const STD=(id,name,q,essentials)=>({id,name,url:q?STD_BASE+"?standard="+q:STD_BASE,direct:!!q,ess:essentials||null});
+const STANDARDS={
+ general:STD("general","The General Standard",null,["State a purpose, problem, objective or research question, and why it matters","Define jargon, acronyms and key concepts","Name the methodology and use one suited to the stated purpose","Detail what, where, when and how data were collected","Detail how the data were analysed","Present results and show that they address the research questions","List and check the assumptions of any statistical tests","Discuss what the results imply","Disclose all major limitations","Draw clear conclusions tied to the research question and backed by evidence or argument","Contribute to the body of knowledge","Avoid misleading text, and keep grammar clear enough to understand","Acknowledge and mitigate risks, harms, burdens or unintended consequences","Use visualisations that are not misleading","Comply with every other applicable empirical standard"]),
+ experiments:STD("experiments","Experiments (with Human Participants)",null,["State formal hypotheses, two-sided or with a justification for one-sided","Describe and justify the dependent variables and how they are measured","Describe the independent variables and how they are manipulated or measured","Describe extraneous variables and how they are controlled","Justify sample size, for example by power analysis","Explain how the studied phenomenon maps onto the experimental constructs","Describe the design and protocol: treatments, materials, tasks, allocation, logistics","Explain random assignment, or justify its absence and how unequal groups are mitigated","Describe the experimental objects, justify their choice and acknowledge object-treatment confounds","Use a design appropriate to the research questions and hypotheses","Confirm that no incentives were offered, or describe them","Describe the participants","Report suitable descriptive and inferential statistics and justify the tests","Report effect sizes with confidence intervals (frequentist work)","Discuss construct, conclusion, internal and external validity","Discuss alternative interpretations of the results"]),
+ casestudy:STD("casestudy","Case Study and Ethnography",null,["Justify the selection of the case or site","Describe the site in rich detail","Confirm that the site is a real place, not a toy or imaginary example","Report the type of case study","Describe the data sources, such as participant demographics and roles","Define the unit or units of analysis or observation","Present a clear chain of evidence from observations to findings"]),
+ mixed:STD("mixed","Multi-Methodology and Mixed Methods Research","MixedMethods"),
+ mining:STD("mining","Repository Mining",null,["Justify why repository mining suits the problem","Define the units of analysis and justify data sources and repository selection","Validate inclusion and exclusion criteria","Describe the repositories, how data was acquired and the dataset","Explain the sampling strategy if the data is too large","Describe preprocessing","Use several annotators for manual annotation and report inter-rater reliability","Justify the metrics","Discuss threats to external validity"]),
+ replication:STD("replication","Replication",null,["Explain the motivation for the replication","Classify the replication by methodological similarity, overlap and participants","Describe the original study in detail","State whether the original authors were involved","Justify every difference from the original","Compare results and separate consistent from inconsistent findings"]),
+ sr:STD("sr","Systematic Reviews",null,["Name the review type","Describe the search process and terms so it can be replicated","Define clear selection criteria","Specify what data is extracted from each study and how it relates to the research questions","Describe extraction and synthesis methods and coding schemes","Show a clear chain of evidence from the data to the answers","Offer conclusions or recommendations"]),
+ qsurvey:STD("qsurvey","Questionnaire Surveys",null,["Define the target population and sampling strategy","Explain how the instrument was built and participants were recruited","Use validated scales or analyse construct validity","Describe how responses, non-responses, dropouts and missing data were handled","Report response rates and statistical power","Acknowledge threats to generalisability","Provide the instrument and show that the design fits the research aims"]),
+ qual:STD("qual","Qualitative Surveys (Interview Studies)",null,["Explain how interviewees were selected and describe them","Describe the interviewers","Show a clear chain of evidence from quotes to findings","Answer the research questions clearly","Provide evidence of saturation","Reflect on researcher bias and identify key issues"]),
+ gt:STD("gt","Grounded Theory",null,["Identify the grounded theory variant used or adapted","Characterise the data: participants, documents, field notes","Explain how data collection (theoretical sampling) and analysis (constant comparison) were iterated","State that theoretical saturation was reached and how","Explain how key patterns were found through grounded theory steps","Present results as concepts that give meaning to the data, not mere description","Ground important concepts explicitly in raw data","Discuss the transferability of the theory"])
+};
+const MSTD={
+ "study-design":["general","experiments","casestudy","mixed","mining","replication"],
+ "literature-review":["sr","general"],
+ "taxonomy":["general","mining","qual"],
+ "thematic-analysis":["qual","general"],
+ "grounded-theory":["gt","general"],
+ "survey":["qsurvey","general"]
+};
+
+/* ---------- state ---------- */
+let state={checks:{},view:"start",step:{}};
+const KEY="research-guide-v1";
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.checks)state=Object.assign(state,s)}catch(e){}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.ready){hot.ready(d=>{if(d&&d.checks){state=Object.assign(state,d);render()}})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+ try{hot&&hot.snapshot&&hot.snapshot(()=>JSON.parse(JSON.stringify(state)))}catch(e){}}
+const $=id=>document.getElementById(id);
+const el=(tag,attrs={},...kids)=>{const n=document.createElement(tag);for(const k in attrs){if(k==="class")n.className=attrs[k];else if(k.startsWith("on"))n.addEventListener(k.slice(2),attrs[k]);else n.setAttribute(k,attrs[k])}for(const c of kids.flat()){if(c==null)continue;n.append(c.nodeType?c:document.createTextNode(c))}return n};
+const cid=(m,i,j)=>m.id+":"+i+":"+j;
+const total=m=>m.steps.reduce((a,s)=>a+s.check.length,0);
+const done=m=>m.steps.reduce((a,s,i)=>a+s.check.filter((_,j)=>state.checks[cid(m,i,j)]).length,0);
+const pct=m=>Math.round(100*done(m)/total(m));
+const stepDone=(m,i)=>m.steps[i].check.every((_,j)=>state.checks[cid(m,i,j)]);
+const bar=p=>el("div",{class:"bar",role:"progressbar","aria-valuenow":p,"aria-valuemin":0,"aria-valuemax":100},el("i",{style:"width:"+p+"%"}));
+
+/* ---------- routing ---------- */
+function go(view){state.view=view;save();if(location.hash!=="#"+view)location.hash=view;render();window.scrollTo(0,0)}
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h&&(h==="start"||METHODS.some(m=>m.id===h))&&h!==state.view){state.view=h;render()}});
+{const h=location.hash.slice(1);if(h&&(h==="start"||METHODS.some(m=>m.id===h)))state.view=h}
+
+/* ---------- render ---------- */
+let pick=null;
+function renderTabs(){const t=$("tabs");t.replaceChildren(
+ el("button",{type:"button","aria-current":state.view==="start"?"page":"false",onclick:()=>go("start")},"Start"),
+ ...METHODS.map(m=>el("button",{type:"button","aria-current":state.view===m.id?"page":"false",onclick:()=>go(m.id)},m.short,el("span",{class:"pct"},pct(m)+"%"))))}
+
+function renderStart(){const main=$("main");
+ const ans=el("div",{class:"answer",hidden:pick===null});
+ if(pick!==null){const c=CHOOSER[pick];ans.append(c.why+" ",el("a",{href:"#"+c.to,onclick:e=>{e.preventDefault();go(c.to)}},"Open the "+METHODS.find(m=>m.id===c.to).name.toLowerCase()+" guide"))}
+ const ch=el("section",{class:"chooser"},el("h2",{},"What do you need to do?"),
+  el("div",{class:"opts"},...CHOOSER.map((c,i)=>el("button",{type:"button","aria-pressed":pick===i?"true":"false",onclick:()=>{pick=i;render()}},c.q))),ans);
+ const grid=el("div",{class:"start-grid"},...METHODS.map(m=>el("article",{class:"card"},el("h3",{},m.name),el("p",{},m.use),bar(pct(m)),
+  el("p",{},done(m)+" of "+total(m)+" checks done, "+m.steps.length+" steps"),
+  el("button",{class:"go",type:"button",onclick:()=>go(m.id)},done(m)?"Continue":"Start this guide"))));
+ const sp=el("section",{class:"stds"},el("h3",{},"ACM SIGSOFT Empirical Standards"),
+  el("p",{},"Every guide ends with a check against the matching standard. You can also open the full set of standards directly."),
+  el("a",{href:STD_BASE,target:"_blank",rel:"noopener",class:"lnk"},"Open the Empirical Standards"));
+ main.replaceChildren(ch,grid,sp,el("p",{class:"note"},"Built from the guidelines named on each page. Steps are condensed and paraphrased, so use the references for the full detail. Always follow the rules of your own venue, supervisor and ethics board."))}
+
+function renderMethod(m){const main=$("main");const cur=Math.min(state.step[m.id]||0,m.steps.length-1);const st=m.steps[cur];
+ const head=el("div",{class:"mhead"},el("h2",{},m.name),el("p",{class:"use"},m.use),
+  el("div",{class:"row"},bar(pct(m)),el("span",{},done(m)+" of "+total(m)+" checks"),
+   el("button",{class:"ghost",type:"button",onclick:e=>copyList(m,e.currentTarget)},"Copy my checklist"),
+   el("button",{class:"ghost",type:"button",onclick:()=>{const t=$("standards");if(t)t.scrollIntoView({behavior:"smooth"})}},"Empirical Standards check"),
+   el("button",{class:"ghost",type:"button",onclick:()=>{for(const k of Object.keys(state.checks))if(k.startsWith(m.id+":"))delete state.checks[k];save();render()}},"Reset ticks")));
+ let lastPhase=null;const rail=el("nav",{class:"rail","aria-label":"Steps"});
+ m.steps.forEach((s,i)=>{if(s.phase!==lastPhase){rail.append(el("div",{class:"ph"},s.phase));lastPhase=s.phase}
+  rail.append(el("button",{type:"button",class:stepDone(m,i)?"done":"","aria-current":i===cur?"step":"false",onclick:()=>{state.step[m.id]=i;save();render()}},el("span",{class:"n"},stepDone(m,i)?"\u2713":i+1),el("span",{},s.title)))});
+ const list=(a,cls)=>el("ul",{class:cls||""},...a.map(x=>el("li",{},x)));
+ const detail=el("article",{class:"detail"},
+  el("div",{class:"kicker"},st.phase+" \u00b7 step "+(cur+1)+" of "+m.steps.length),el("h3",{},st.title),el("p",{class:"why"},st.why),
+  el("h4",{},"Do this"),list(st.do),
+  el("h4",{},"You should end up with"),el("div",{class:"out"},st.out),
+  el("h4",{},"Watch out"),el("div",{class:"watch"},st.watch),
+  st.example?[el("h4",{},"Worked example"),el("div",{class:"example"},st.example)]:null,
+  el("h4",{},"Check before moving on"),
+  el("ul",{class:"checks"},...st.check.map((c,j)=>{const id=cid(m,cur,j);return el("li",{},el("label",{},el("input",{type:"checkbox",id:"c-"+id.replace(/[^a-z0-9]/gi,"-"),...(state.checks[id]?{checked:""}:{}),onchange:e=>{if(e.target.checked)state.checks[id]=1;else delete state.checks[id];save();render(true)}}),c))})),
+  el("div",{class:"pager"},el("button",{type:"button",id:"prev",onclick:()=>{state.step[m.id]=cur-1;save();render()}},"Previous step"),
+   el("button",{type:"button",class:"primary",id:"next",onclick:()=>{state.step[m.id]=cur+1;save();render()}},"Next step")));
+ detail.querySelector("#prev").disabled=cur===0;
+ detail.querySelector("#next").disabled=cur===m.steps.length-1;
+ const refs=el("section",{class:"refs"},el("h3",{},"References for this guide"),el("ul",{},...m.refs.map(r=>el("li",{},r[1]?el("a",{href:r[1],target:"_blank",rel:"noopener"},r[0]):r[0]))));
+ const stds=el("section",{class:"stds",id:"standards"},el("h3",{},"Check against the ACM SIGSOFT Empirical Standards"),
+  el("p",{},"Reviewers use these standards to judge empirical papers. Each standard lists essential, desirable and extraordinary attributes. The essentials below are paraphrased from the standards page. Open the standards page for the full wording and the other two tiers."),
+  el("div",{class:"grid"},...(MSTD[m.id]||[]).map(k=>{const s=STANDARDS[k];
+   return el("article",{class:"std"},el("h4",{},s.name),
+    el("a",{class:"lnk",href:s.url,target:"_blank",rel:"noopener"},"Open this standard"),
+    s.direct?null:el("div",{class:"tag"},"On the standards page, find it in the sidebar."),
+    s.ess?el("ul",{},...s.ess.map((t,j)=>{const id="std:"+s.id+":"+j;return el("li",{},el("label",{},el("input",{type:"checkbox",id:"s-"+s.id+"-"+j,...(state.checks[id]?{checked:""}:{}),onchange:e=>{if(e.target.checked)state.checks[id]=1;else delete state.checks[id];save()}}),t))})):el("div",{class:"tag"},"Read the essential attributes on the standards page and tick them off in your own notes."))})));
+ main.replaceChildren(head,el("div",{class:"work"},rail,detail),stds,refs)}
+
+function copyList(m,btn){const lines=[m.name,""];m.steps.forEach((s,i)=>{lines.push((i+1)+". "+s.title);s.check.forEach((c,j)=>lines.push("   ["+(state.checks[cid(m,i,j)]?"x":" ")+"] "+c))});
+ const txt=lines.join("\n");const old=btn.textContent;
+ const ok=()=>{btn.textContent="Copied";setTimeout(()=>btn.textContent=old,1500)};
+ try{navigator.clipboard.writeText(txt).then(ok,()=>{btn.textContent="Copy blocked";setTimeout(()=>btn.textContent=old,1800)})}catch(e){btn.textContent="Copy blocked";setTimeout(()=>btn.textContent=old,1800)}}
+
+function render(keepScroll){const y=scrollY;renderTabs();
+ if(state.view==="start")renderStart();else{const m=METHODS.find(x=>x.id===state.view)||METHODS[0];renderMethod(m)}
+ if(keepScroll)scrollTo(0,y)}
+
+addEventListener("keydown",e=>{if(state.view==="start"||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+ const m=METHODS.find(x=>x.id===state.view);if(!m)return;const cur=state.step[m.id]||0;
+ if(e.key==="ArrowRight"&&cur<m.steps.length-1){state.step[m.id]=cur+1;save();render()}
+ if(e.key==="ArrowLeft"&&cur>0){state.step[m.id]=cur-1;save();render()}});
+render();
+</script>
+</body>
+</html>
