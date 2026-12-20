@@ -83,6 +83,7 @@ main{max-width:1180px;margin:20px auto 60px;padding:0 20px}
 .detail{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;min-width:0}
 .detail .kicker{font-size:13px;color:var(--mute);letter-spacing:.05em;text-transform:uppercase}
 .detail h3{font-size:clamp(22px,3vw,28px);margin:4px 0 10px}
+.detail .see{margin:-6px 0 14px;font-size:15.5px}
 .detail .why{margin:0 0 16px;max-width:70ch}
 .detail h4{font-family:var(--display);font-size:15px;margin:18px 0 6px;color:var(--accent)}
 .detail ul{margin:0;padding-left:20px;max-width:72ch}.detail li{margin:4px 0}
@@ -319,6 +320,43 @@ const METHODS=[
  ],
  refs:[["Braun and Clarke (2006). Using thematic analysis in psychology. Qualitative Research in Psychology 3(2).","https://doi.org/10.1191/1478088706qp063oa"],["Braun and Clarke (2022). Thematic Analysis: A Practical Guide. Sage."],["Braun and Clarke, project page with resources.","https://www.psych.auckland.ac.nz/en/about/thematic-analysis.html"]]},
 
+{id:"thematic-synthesis",name:"Thematic synthesis",short:"Thematic synthesis",
+ use:"Use this to combine qualitative or mixed findings across the primary studies in a systematic review. It follows the five steps of Cruzes and Dyba, which parallel primary research. Steps can be repeated and revisited rather than followed strictly in order. For raw interviews or open text, use thematic analysis instead.",
+ base:"Cruzes and Dyba (2011); Thomas and Harden (2008)",
+ steps:[
+ S("Prepare","Confirm the fit and settle the plan","Thematic synthesis works on the findings of selected studies, so the review must be defined first.",
+  ["Check that you have a review protocol, research questions and a set of selected studies.","Confirm that the findings you want to combine are qualitative or mixed. Use meta-analysis for homogeneous quantitative results.","Decide who will extract and who will code, and plan how disagreements will be settled."],
+  "A short synthesis plan that is stored with the review protocol.",
+  "Starting to extract before the review questions are fixed.",
+  ["Review questions and selected studies are in place","Findings are suited to thematic synthesis","Roles for extraction and coding are assigned"]),
+ S("Step 1","Extract data","Immersion in the studies shapes your first ideas about patterns, and a consistent form keeps the data comparable.",
+  ["Read the full set of selected papers at least once before extracting anything.","Extract in a structured way with a defined strategy and a template. Update the protocol if you need to.","Record three kinds of data: publication details (authors, year, title, source, aims), context (subjects, technologies, industry, settings, instruments, study type) and findings (results, behaviours, events, verbatim quotes).","Take findings from results, discussion and conclusions, and also from tables and figures.","Where possible, have two or more researchers extract independently, then compare and settle differences by consensus or a third arbiter."],
+  "Publication details, context and findings for every paper.",
+  "Skipping the first full read, or extracting only what is easy to find. Poorly reported papers need consensus meetings, and remaining doubts can go into a sensitivity analysis.",
+  ["Every paper read in full before extraction","Three kinds of data recorded for each paper","Independent extraction and a way to settle differences"]),
+ S("Step 2","Code the data","Codes are the descriptive labels from which themes are built.",
+  ["Code systematically across the whole dataset and keep the context of each segment in view.","Prefer coding chunks of extracted findings to coding line by line. Line by line coding is often impractical across many studies.","Choose an approach. Deductive: start from a provisional list of roughly 30 to 40 codes from theory, questions or key variables, without forcing data into them. Inductive: build codes from the data by constant comparison. Integrated: combine a general scheme with inductive codes. The paper finds the integrated approach most suitable for systematic reviews.","Use useful code types: conceptual (key concepts and dimensions), relationship (links between concepts), subject (participants' perceptions) and context-characteristic codes.","Give every code an explicit definition. Have at least two researchers code and check consistency, for example with inter-rater reliability. Use qualitative analysis software."],
+  "Labelled segments and a list of codes with definitions and frequencies.",
+  "Coding at too general a level, seeing what you expect rather than what the text says, and coding out of context.",
+  ["Approach chosen and justified","Each code has a definition","At least two coders and a consistency check"]),
+ S("Step 3","Translate codes into themes","Themes come from reflection on the codes. They are not just more codes.",
+  ["Group related codes into themes, sub-themes and higher-order themes.","Iterate: merge, relabel or drop codes as the pattern becomes clearer.","Use methods such as pattern, elaborative, longitudinal, focused, axial or theoretical coding to sort the codes.","Use visual tools such as thematic networks, tables, tree-maps or mind-maps.","Aim for a manageable set. The paper suggests reducing around 30 to 40 codes to about 15 to 20 themes.","Check themes against each other and against the original papers. Each should be coherent and distinct."],
+  "A thematic map that links each theme to its codes.",
+  "Themes that only rename codes, or that overlap so much that they cannot be told apart.",
+  ["Each theme has linked codes","Themes checked against the papers","Themes are coherent and distinct"]),
+ S("Step 4","Create a model of higher-order themes","A model shows how the themes relate, which a list of themes does not.",
+  ["Review each branch of the thematic map and write higher-order themes that describe it.","Identify the connections between higher-order themes and the evidence beneath them.","Connect the themes with relevant theory and earlier research to refine them.","Build a model, taxonomy, thematic map or theory that answers your research questions.","Consider heterogeneity: variation in outcomes, study designs, populations, interventions and settings, as far as the studies report it."],
+  "Higher-order themes and a model, taxonomy or theory, tied to the research questions.",
+  "Describing themes one by one without exploring how they relate or how they vary across studies.",
+  ["Relationships between themes are shown","Theory or prior work is used to refine themes","Heterogeneity across studies is discussed"]),
+ S("Step 5","Assess the trustworthiness of the synthesis","Readers need to know how far the synthesis can be trusted and why.",
+  ["Credibility: segments are neither too broad nor too narrow, and codes and themes cover the data without irrelevant material. Show representative text and seek agreement from co-researchers or experts.","Confirmability: would other researchers code and sort the data the same way? Feedback from primary study authors can help.","Dependability: keep an audit trail of changes to decisions, so an outside reviewer can follow how data were extracted, coded and turned into themes.","Transferability: describe study selection, context and synthesis in enough detail, with rich quotations, for readers to judge where it applies.","Present the findings so readers can consider alternative interpretations.","Appraise the quality of the primary studies and use it, with sensitivity analyses by population, place, year or study type, to judge the weight of the evidence."],
+  "A transparent account of assumptions, approach and the fit between claims and evidence.",
+  "Treating frequencies of themes as strength of evidence, and leaving primary study quality out of the trustworthiness argument.",
+  ["Four trustworthiness criteria addressed","Audit trail kept","Study quality and sensitivity analysis considered"])
+ ],
+ refs:[["Cruzes and Dyba (2011). Recommended steps for thematic synthesis in software engineering. ESEM, pp. 275 to 284.","https://doi.org/10.1109/esem.2011.36"],["Thomas and Harden (2008). Methods for the thematic synthesis of qualitative research in systematic reviews. BMC Medical Research Methodology 8."],["Saldana (2021). The Coding Manual for Qualitative Researchers. Sage."]]},
+
 {id:"grounded-theory",name:"Grounded theory",short:"Grounded theory",
  use:"Use this to build a theory of a process or behaviour from data, when little theory exists or existing theory does not fit. It follows the core practices that Stol, Ralph and Fitzgerald identify for software engineering research.",
  base:"Stol, Ralph and Fitzgerald (2016); Glaser; Strauss and Corbin; Charmaz",
@@ -429,9 +467,15 @@ const CHOOSER=[
  {q:"I want to know what is already published on a topic",to:"literature-review",why:"A systematic review or mapping study answers this with a repeatable search."},
  {q:"I want to classify things in a domain",to:"taxonomy",why:"Taxonomy development gives you dimensions and characteristics with stopping rules."},
  {q:"I have interviews or open text and want patterns",to:"thematic-analysis",why:"Thematic analysis finds and explains patterns of meaning across qualitative data."},
+ {q:"I want to combine qualitative findings from many studies",to:"thematic-synthesis",why:"Thematic synthesis codes the findings of the studies in a review and builds themes and a model from them."},
  {q:"I want to build a theory of how something works",to:"grounded-theory",why:"Grounded theory builds theory from data through repeated collection and comparison."},
  {q:"I want views or practices from many people",to:"survey",why:"A questionnaire survey collects structured answers from a defined population."}
 ];
+
+const SEE=(mid,title,to,label)=>{const m=METHODS.find(x=>x.id===mid),st=m&&m.steps.find(x=>x.title===title);if(st)st.see={to,label}};
+SEE("literature-review","Synthesise","thematic-synthesis","Thematic synthesis, five steps for combining qualitative findings across studies");
+SEE("thematic-analysis","Decide your approach before you start","thematic-synthesis","Thematic synthesis, for combining findings across the studies in a review");
+SEE("thematic-synthesis","Create a model of higher-order themes","taxonomy","Taxonomy development, if your model is a classification");
 
 /* ---------- ACM SIGSOFT Empirical Standards ---------- */
 const STD_BASE="https://www2.sigsoft.org/EmpiricalStandards/docs/standards";
@@ -453,6 +497,7 @@ const MSTD={
  "literature-review":["sr","general"],
  "taxonomy":["general","mining","qual"],
  "thematic-analysis":["qual","general"],
+ "thematic-synthesis":["sr","general"],
  "grounded-theory":["gt","general"],
  "survey":["qsurvey","general"]
 };
@@ -510,6 +555,7 @@ function renderMethod(m){const main=$("main");const cur=Math.min(state.step[m.id
  const list=(a,cls)=>el("ul",{class:cls||""},...a.map(x=>el("li",{},x)));
  const detail=el("article",{class:"detail"},
   el("div",{class:"kicker"},st.phase+" \u00b7 step "+(cur+1)+" of "+m.steps.length),el("h3",{},st.title),el("p",{class:"why"},st.why),
+  st.see?el("p",{class:"see"},"See also: ",el("a",{href:"#"+st.see.to,onclick:e=>{e.preventDefault();go(st.see.to)}},st.see.label)):null,
   el("h4",{},"Do this"),list(st.do),
   el("h4",{},"You should end up with"),el("div",{class:"out"},st.out),
   el("h4",{},"Watch out"),el("div",{class:"watch"},st.watch),
